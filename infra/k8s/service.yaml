@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: adoring-rahul-81ff2cf6ac-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: adoring-rahul-81ff2cf6ac
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

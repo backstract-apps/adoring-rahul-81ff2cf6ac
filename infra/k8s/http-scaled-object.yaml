@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: adoring-rahul-81ff2cf6ac-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-eab073-coll-0dd7225c695a464d9a1bf51e45b95de1/ # e.g. /infallible-naveen-... adoring-rahul-81ff2cf6ac/
+  scaleTargetRef:
+    name: adoring-rahul-81ff2cf6ac-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: adoring-rahul-81ff2cf6ac-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
